@@ -19,6 +19,12 @@
     "doublement mitoyenne", "deux murs mitoyens", "2 murs mitoyens"
   ],
 
+  "annonceursExclus": [
+    "balency", "demeurance", "ci2f", "c ma maison", "bati-france", "bati france", "france confort",
+    "phenix", "phénix", "mikit", "natilia", "arlogis", "villas club", "demeures occitanes", "villa d'oc",
+    "maisons d'en france", "igc", "maisons sic", "castor", "les maisons de manon", "promoteur"
+  ],
+
   "motsAVerifier": [
     "maison de village", "maison de ville", "mitoyen", "rez-de-jardin", "en copropriété", "à rénover", "gros travaux"
   ],

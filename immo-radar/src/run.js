@@ -92,18 +92,14 @@ for (const a of Object.values(etat.annonces)) {
 
 // 3. Regroupement des doublons ------------------------------------------
 const retenues = Object.values(etat.annonces).filter((a) => a.ok && a.actif);
-const parent = new Map(retenues.map((a) => [a.id, a.id]));
-const racine = (x) => (parent.get(x) === x ? x : racine(parent.get(x)));
-for (let i = 0; i < retenues.length; i++)
-  for (let j = i + 1; j < retenues.length; j++)
-    if (memeBien(retenues[i], retenues[j])) parent.set(racine(retenues[i].id), racine(retenues[j].id));
-const groupes = new Map();
-for (const a of retenues) {
-  const r = racine(a.id);
-  if (!groupes.has(r)) groupes.set(r, []);
-  groupes.get(r).push(a);
+// Une annonce ne rejoint un groupe que si elle ressemble à TOUTES ses annonces
+// (évite les chaînes 280 k ≈ 295 k ≈ 299 k qui mélangeraient des maisons différentes).
+const groupes = [];
+for (const a of [...retenues].sort((x, y) => x.prix - y.prix)) {
+  const g = groupes.find((grp) => grp.every((b) => memeBien(a, b)));
+  if (g) g.push(a); else groupes.push([a]);
 }
-const biens = [...groupes.values()].map((annonces) => {
+const biens = groupes.map((annonces) => {
   annonces.sort((x, y) => x.prix - y.prix);
   const p = annonces[0];
   const premiereVue = annonces.map((a) => a.premiereVue).sort()[0];

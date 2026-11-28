@@ -31,10 +31,15 @@ export function evaluer(a, cfg) {
   // Immozia garde des annonces expirées : une annonce LeBonCoin non renouvelée meurt au bout de 60 jours.
   if (a.source === 'Immozia' && a.derniereActivite) {
     const age = (Date.now() - new Date(a.derniereActivite)) / 864e5;
-    const max = a.siteOrigine === 'leboncoin.fr' ? (cfg.criteres.ageMaxLeboncoin ?? 60) : (cfg.criteres.ageMaxAutres ?? 120);
+    const lbc = a.siteOrigine === 'leboncoin.fr';
+    const max = lbc ? (c.ageMaxLeboncoin ?? 35) : (c.ageMaxAutres ?? 120);
     if (age > max) raisons.push('annonce probablement expirée (' + Math.round(age) + ' j)');
-    else if (age > max * 0.75) alertes.push('publiée il y a ' + Math.round(age) + ' j, lien peut-être expiré');
+    else if (age > (lbc ? 21 : max * 0.75)) alertes.push('publiée il y a ' + Math.round(age) + ' j, lien peut-être expiré');
   }
+  // Constructeurs (offres « terrain + maison à construire ») repérés par le nom de l'annonceur
+  const annonceur = norm(a.agence);
+  if (annonceur && (/^maisons\s|construct|\bccmi\b/.test(annonceur) ||
+      (cfg.annonceursExclus || []).some((n) => annonceur.includes(norm(n))))) raisons.push('constructeur (' + a.agence + ')');
   if (a.aConstruire) raisons.push('à construire');
   if (a.neuf) raisons.push('neuf / sur plan');
   if (a.enchere) alertes.push('vente aux enchères (prix = mise à prix)');
