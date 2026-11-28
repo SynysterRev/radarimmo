@@ -17,6 +17,7 @@ export function genererDashboard({ biens, exclues, erreurs, maintenant, debut, c
       premiereVue: b.premiereVue,
       terrain: b.terrain,
       dpe: b.dpe,
+      nonVerifiable: !!b.nonVerifiable,
       alertes: b.alertes,
       p: pick(b.principale),
       annonces: b.annonces.map((a) => ({ source: a.siteOrigine ? `${a.source} › ${a.siteOrigine}` : a.source, url: a.lienOrigine || a.url, prix: a.prix, agence: a.agence, historiquePrix: a.historiquePrix, datePublication: a.datePublication })),

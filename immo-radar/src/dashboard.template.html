@@ -119,6 +119,7 @@
   <button class="chip" id="f-new" aria-pressed="false">Nouvelles (7 j)</button>
   <button class="chip" id="f-fav" aria-pressed="false">★ Favoris</button>
   <button class="chip" id="f-masques" aria-pressed="false">Voir les masquées</button>
+  <button class="chip" id="f-lbc" aria-pressed="false" title="Annonces vues seulement via les copies LeBonCoin d'Immozia : beaucoup sont expirées">LeBonCoin non vérifié</button>
   <button class="chip relancer" id="relancer">🔄 Relancer la recherche</button>
   <span class="count" id="count"></span>
 </div></div>
@@ -151,7 +152,7 @@ const depuis = (iso) => { const j = Math.floor(jours(iso)); return j < 1 ? "aujo
 const estNouveau = (b, j) => b.premiereVue > D.debut && jours(b.premiereVue) <= j;
 const LS = { get: (k) => JSON.parse(localStorage.getItem('radar-' + k) || '{}'), set: (k, v) => localStorage.setItem('radar-' + k, JSON.stringify(v)) };
 let favs = LS.get('favs'), masques = LS.get('masques'), notes = LS.get('notes');
-const f = { budget: false, nouveau: false, fav: false, masques: false };
+const f = { budget: false, nouveau: false, fav: false, masques: false, lbc: false };
 
 // Une même annonce peut changer de "clé" de groupe : on mémorise favoris/masques par URL de chaque annonce.
 const keysOf = (b) => b.annonces.map((a) => a.url);
@@ -162,11 +163,13 @@ const majDate = new Date(D.maj);
 $('#sub').textContent = `Maisons ≥ 80 m², ≥ 3 chambres, terrain ≥ 200 m², DPE A–D, jusqu'à ${eur(D.prixMax)} · ${D.biens.length ? '' : 'aucune annonce · '}mis à jour le ${majDate.toLocaleDateString('fr-FR', { weekday: 'long', day: 'numeric', month: 'long' })} à ${majDate.toLocaleTimeString('fr-FR', { hour: '2-digit', minute: '2-digit' })}`;
 if (D.erreurs.length) $('#erreurs').innerHTML = `<div class="warn">⚠️ Source(s) en échec lors du dernier passage : ${esc(D.erreurs.join(' · '))}</div>`;
 
-const nbBudget = D.biens.filter((b) => b.p.prix <= D.budgetCible).length;
-const nbNew = D.biens.filter((b) => estNouveau(b, 7)).length;
-const nbDown = D.biens.filter((b) => b.annonces.some((a) => a.historiquePrix.length > 1 && a.prix < a.historiquePrix[0].prix)).length;
+const V = D.biens.filter((b) => !b.nonVerifiable);
+$('#f-lbc').textContent = `LeBonCoin non vérifié (${D.biens.length - V.length})`;
+const nbBudget = V.filter((b) => b.p.prix <= D.budgetCible).length;
+const nbNew = V.filter((b) => estNouveau(b, 7)).length;
+const nbDown = V.filter((b) => b.annonces.some((a) => a.historiquePrix.length > 1 && a.prix < a.historiquePrix[0].prix)).length;
 $('#stats').innerHTML = [
-  [D.biens.length, 'maisons retenues'], [nbBudget, `≤ ${eur(D.budgetCible)}`], [D.biens.length - nbBudget, 'à négocier'],
+  [V.length, 'maisons retenues'], [nbBudget, `≤ ${eur(D.budgetCible)}`], [V.length - nbBudget, 'à négocier'],
   [nbNew, 'nouvelles cette semaine'], [nbDown, 'baisses de prix'],
 ].map(([n, l]) => `<div class="stat"><b>${n}</b><span>${l}</span></div>`).join('');
 
@@ -175,7 +178,7 @@ $('#stats').innerHTML = [
   $('#commune').insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(v)} (${n})</option>`);
 });
 
-for (const [id, key] of [['#f-budget', 'budget'], ['#f-new', 'nouveau'], ['#f-fav', 'fav'], ['#f-masques', 'masques']])
+for (const [id, key] of [['#f-lbc', 'lbc'], ['#f-budget', 'budget'], ['#f-new', 'nouveau'], ['#f-fav', 'fav'], ['#f-masques', 'masques']])
   $(id).onclick = (e) => { f[key] = !f[key]; e.currentTarget.setAttribute('aria-pressed', f[key]); render(); };
 for (const id of ['#q', '#commune', '#tri']) $(id).oninput = render;
 
@@ -213,6 +216,7 @@ function render() {
     (!f.budget || b.p.prix <= D.budgetCible) &&
     (!f.nouveau || estNouveau(b, 7)) &&
     (!f.fav || has(favs, b)) &&
+    (f.lbc ? b.nonVerifiable : !b.nonVerifiable) &&
     (f.masques || !has(masques, b)) &&
     (!q || (b.p.titre + ' ' + b.p.description + ' ' + b.p.ville).toLowerCase().includes(q)));
   const by = {
