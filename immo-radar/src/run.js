@@ -2,7 +2,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { bienici, notaires, paruvendu, immozia } from './sources.js';
+import { bienici, notaires, paruvendu } from './sources.js';
 import { evaluer, memeBien } from './filtre.js';
 import { terrainDansTexte } from './texte.js';
 import { genererDashboard } from './dashboard.js';
@@ -45,8 +45,9 @@ const sources = {
   "Bien'ici": () => bienici(communes, cfg.criteres, etat.details),
   Notaires: () => notaires(communes, cfg.criteres, etat.details),
   ParuVendu: () => paruvendu(communes, cfg.criteres, etat.details),
-  Immozia: () => immozia(communes, cfg.criteres, etat.details),
 };
+// Oublier les annonces des sources retirées (ex. Immozia)
+for (const [id, a] of Object.entries(etat.annonces)) if (!(a.source in sources)) delete etat.annonces[id];
 const collectees = [];
 const sourcesOk = new Set();
 const erreurs = [];
@@ -112,21 +113,19 @@ const biens = groupes.map((annonces) => {
     alertes: [...new Set(annonces.flatMap((a) => a.alertes))],
     terrain: annonces.find((a) => a.terrain)?.terrain ?? null,
     dpe: annonces.find((a) => a.dpe)?.dpe ?? null,
-    // Vue uniquement via les copies LeBonCoin d'Immozia : souvent expirée, invérifiable (LBC bloque les robots)
-    nonVerifiable: annonces.every((a) => a.source === 'Immozia' && a.siteOrigine === 'leboncoin.fr'),
   };
 });
 
 // 4. Nouveautés = bien dont aucune annonce n'avait encore été signalée --------
 const dejaSignales = new Set(etat.groupesConnus);
 const premierPassage = etat.dernierPassage === null;
-const nouveaux = biens.filter((b) => !b.nonVerifiable && !b.ids.some((id) => dejaSignales.has(id)));
-for (const b of biens) if (!b.nonVerifiable) for (const id of b.ids) dejaSignales.add(id);
+const nouveaux = biens.filter((b) => !b.ids.some((id) => dejaSignales.has(id)));
+for (const b of biens) for (const id of b.ids) dejaSignales.add(id);
 etat.groupesConnus = [...dejaSignales];
 etat.dernierPassage = maintenant;
 for (const b of nouveaux) b.nouveau = true;
 
-log(`${biens.filter((b) => !b.nonVerifiable).length} biens retenus + ${biens.filter((b) => b.nonVerifiable).length} LBC non vérifiés, ${biens.length} au total (${retenues.length} annonces), ${nouveaux.length} nouveaux, ${baisses.length} baisses de prix`);
+log(`${biens.length} biens retenus (${retenues.length} annonces), ${nouveaux.length} nouveaux, ${baisses.length} baisses de prix`);
 
 // 5. Sorties --------------------------------------------------------------
 fs.writeFileSync(FICHIER_ETAT, JSON.stringify(etat));

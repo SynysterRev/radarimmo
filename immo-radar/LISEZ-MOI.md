@@ -8,8 +8,7 @@ Ce programme cherche les maisons à vendre dans vos 29 communes du nord-est de M
 | **Bien'ici** | Automatique. Reprend la grande majorité des agences (Orpi, Century 21, IAD, Safti, Capifrance, Laforêt…) |
 | **Notaires de France** | Automatique |
 | **ParuVendu** | Automatique (agences + particuliers) |
-| **Immozia** | Automatique. Agrégateur qui reprend une bonne partie de **LeBonCoin** et d'autres sites. Le lien mène directement à l'annonce d'origine |
-| SeLoger, PAP, Figaro Immo, Ouest-France Immo | Ces sites bloquent les robots. Créez une alerte mail sur chacun (les boutons sont en bas du tableau de bord) |
+| LeBonCoin, SeLoger, PAP, Figaro Immo, Ouest-France Immo | Ces sites bloquent les robots. Créez une alerte mail sur chacun (les boutons sont en bas du tableau de bord) |
 
 Une même maison publiée sur plusieurs sites n'apparaît qu'une fois, avec un lien vers chaque annonce et son prix. C'est pratique pour repérer les écarts de prix entre agences.
 

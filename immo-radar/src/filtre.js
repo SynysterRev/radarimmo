@@ -28,14 +28,6 @@ export function evaluer(a, cfg) {
   } else alertes.push('DPE non indiqué');
 
   if (a.viager) raisons.push('viager');
-  // Immozia garde des annonces expirées : une annonce LeBonCoin non renouvelée meurt au bout de 60 jours.
-  if (a.source === 'Immozia' && a.derniereActivite) {
-    const age = (Date.now() - new Date(a.derniereActivite)) / 864e5;
-    const lbc = a.siteOrigine === 'leboncoin.fr';
-    const max = lbc ? (c.ageMaxLeboncoin ?? 35) : (c.ageMaxAutres ?? 120);
-    if (age > max) raisons.push('annonce probablement expirée (' + Math.round(age) + ' j)');
-    else if (age > (lbc ? 21 : max * 0.75)) alertes.push('publiée il y a ' + Math.round(age) + ' j, lien peut-être expiré');
-  }
   // Constructeurs (offres « terrain + maison à construire ») repérés par le nom de l'annonceur
   const annonceur = norm(a.agence);
   if (annonceur && (/^maisons\s|construct|\bccmi\b/.test(annonceur) ||

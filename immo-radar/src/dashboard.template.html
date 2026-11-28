@@ -119,7 +119,6 @@
   <button class="chip" id="f-new" aria-pressed="false">Nouvelles (7 j)</button>
   <button class="chip" id="f-fav" aria-pressed="false">★ Favoris</button>
   <button class="chip" id="f-masques" aria-pressed="false">Voir les masquées</button>
-  <button class="chip" id="f-lbc" aria-pressed="false" title="Annonces vues seulement via les copies LeBonCoin d'Immozia : beaucoup sont expirées">LeBonCoin non vérifié</button>
   <button class="chip relancer" id="relancer">🔄 Relancer la recherche</button>
   <span class="count" id="count"></span>
 </div></div>
@@ -129,7 +128,7 @@
 
   <section class="extra">
     <h2>À vérifier à la main</h2>
-    <div class="sub">Le radar lit Bien'ici, les Notaires, ParuVendu et Immozia (qui reprend une bonne partie de LeBonCoin). SeLoger, PAP et Figaro Immo bloquent la lecture automatique : créez-y une alerte mail. LeBonCoin n'est couvert qu'en partie, une alerte LBC reste utile.</div>
+    <div class="sub">Le radar lit Bien'ici, les Notaires et ParuVendu. LeBonCoin, SeLoger, PAP et Figaro Immo bloquent la lecture automatique : créez-y une alerte mail avec vos critères.</div>
     <div class="manuels" id="manuels"></div>
   </section>
 
@@ -164,7 +163,6 @@ $('#sub').textContent = `Maisons ≥ 80 m², ≥ 3 chambres, terrain ≥ 200 m²
 if (D.erreurs.length) $('#erreurs').innerHTML = `<div class="warn">⚠️ Source(s) en échec lors du dernier passage : ${esc(D.erreurs.join(' · '))}</div>`;
 
 const V = D.biens.filter((b) => !b.nonVerifiable);
-$('#f-lbc').textContent = `LeBonCoin non vérifié (${D.biens.length - V.length})`;
 const nbBudget = V.filter((b) => b.p.prix <= D.budgetCible).length;
 const nbNew = V.filter((b) => estNouveau(b, 7)).length;
 const nbDown = V.filter((b) => b.annonces.some((a) => a.historiquePrix.length > 1 && a.prix < a.historiquePrix[0].prix)).length;
@@ -178,7 +176,7 @@ $('#stats').innerHTML = [
   $('#commune').insertAdjacentHTML('beforeend', `<option value="${esc(v)}">${esc(v)} (${n})</option>`);
 });
 
-for (const [id, key] of [['#f-lbc', 'lbc'], ['#f-budget', 'budget'], ['#f-new', 'nouveau'], ['#f-fav', 'fav'], ['#f-masques', 'masques']])
+for (const [id, key] of [['#f-budget', 'budget'], ['#f-new', 'nouveau'], ['#f-fav', 'fav'], ['#f-masques', 'masques']])
   $(id).onclick = (e) => { f[key] = !f[key]; e.currentTarget.setAttribute('aria-pressed', f[key]); render(); };
 for (const id of ['#q', '#commune', '#tri']) $(id).oninput = render;
 
@@ -216,7 +214,7 @@ function render() {
     (!f.budget || b.p.prix <= D.budgetCible) &&
     (!f.nouveau || estNouveau(b, 7)) &&
     (!f.fav || has(favs, b)) &&
-    (f.lbc ? b.nonVerifiable : !b.nonVerifiable) &&
+    !b.nonVerifiable &&
     (f.masques || !has(masques, b)) &&
     (!q || (b.p.titre + ' ' + b.p.description + ' ' + b.p.ville).toLowerCase().includes(q)));
   const by = {
