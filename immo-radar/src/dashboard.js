@@ -20,7 +20,7 @@ export function genererDashboard({ biens, exclues, erreurs, maintenant, debut, c
       nonVerifiable: !!b.nonVerifiable,
       alertes: b.alertes,
       p: pick(b.principale),
-      annonces: b.annonces.map((a) => ({ source: a.siteOrigine ? `${a.source} › ${a.siteOrigine}` : a.source, url: a.lienOrigine || a.url, prix: a.prix, agence: a.agence, historiquePrix: a.historiquePrix, datePublication: a.datePublication })),
+      annonces: [...b.annonces].sort((x, y) => (x.siteOrigine === 'leboncoin.fr') - (y.siteOrigine === 'leboncoin.fr')).map((a) => ({ source: (a.siteOrigine ? `${a.source} › ${a.siteOrigine}` : a.source) + (a.siteOrigine === 'leboncoin.fr' ? ' ⚠️ non vérifié' : ''), url: a.lienOrigine || a.url, prix: a.prix, agence: a.agence, historiquePrix: a.historiquePrix, datePublication: a.datePublication })),
       enLigne: b.annonces.map((a) => a.datePublication).filter((d) => d && d > '2000').sort()[0] || null,
     })),
     exclues: exclues.map((a) => ({ ville: a.ville, prix: a.prix, surface: a.surface, url: a.url, source: a.source, raisons: a.raisons })),
