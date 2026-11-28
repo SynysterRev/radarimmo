@@ -4,6 +4,9 @@ on:
   schedule:
     - cron: "17 5-21/2 * * *"   # toutes les 2 h de 6 h à 22 h (heure de Paris, à 1 h près)
   workflow_dispatch:             # bouton « Run workflow » pour relancer à la main
+  push:                          # et à chaque modification du code
+    branches: [main]
+    paths-ignore: ["immo-radar/data/**", "**.md"]
 
 permissions:
   contents: write   # enregistrer la mémoire du radar (data/etat.json)
