@@ -1,0 +1,239 @@
+[
+ {
+  "name": "Saint-Mathieu-de-Tréviers",
+  "insee": "34276",
+  "cp": "34270",
+  "zoneIds": [
+   "-276438"
+  ]
+ },
+ {
+  "name": "Saint-Jean-de-Cuculles",
+  "insee": "34266",
+  "cp": "34270",
+  "zoneIds": [
+   "-276543"
+  ]
+ },
+ {
+  "name": "Le Triadou",
+  "insee": "34314",
+  "cp": "34270",
+  "zoneIds": [
+   "-297091"
+  ]
+ },
+ {
+  "name": "Les Matelles",
+  "insee": "34153",
+  "cp": "34270",
+  "zoneIds": [
+   "-167414"
+  ]
+ },
+ {
+  "name": "Saint-Gély-du-Fesc",
+  "insee": "34255",
+  "cp": "34980",
+  "zoneIds": [
+   "-29149"
+  ]
+ },
+ {
+  "name": "Prades-le-Lez",
+  "insee": "34217",
+  "cp": "34730",
+  "zoneIds": [
+   "-277429"
+  ]
+ },
+ {
+  "name": "Assas",
+  "insee": "34014",
+  "cp": "34820",
+  "zoneIds": [
+   "-28998"
+  ]
+ },
+ {
+  "name": "Guzargues",
+  "insee": "34118",
+  "cp": "34820",
+  "zoneIds": [
+   "-164475"
+  ]
+ },
+ {
+  "name": "Teyran",
+  "insee": "34309",
+  "cp": "34820",
+  "zoneIds": [
+   "-28963"
+  ]
+ },
+ {
+  "name": "Jacou",
+  "insee": "34120",
+  "cp": "34830",
+  "zoneIds": [
+   "-28922"
+  ]
+ },
+ {
+  "name": "Clapiers",
+  "insee": "34077",
+  "cp": "34830",
+  "zoneIds": [
+   "-28913"
+  ]
+ },
+ {
+  "name": "Montferrier-sur-Lez",
+  "insee": "34169",
+  "cp": "34980",
+  "zoneIds": [
+   "-28907"
+  ]
+ },
+ {
+  "name": "Saint-Clément-de-Rivière",
+  "insee": "34247",
+  "cp": "34980",
+  "zoneIds": [
+   "-28909"
+  ]
+ },
+ {
+  "name": "Saint-Vincent-de-Barbeyrargues",
+  "insee": "34290",
+  "cp": "34730",
+  "zoneIds": [
+   "-277431"
+  ]
+ },
+ {
+  "name": "Sainte-Croix-de-Quintillargues",
+  "insee": "34248",
+  "cp": "34270",
+  "zoneIds": [
+   "-276439"
+  ]
+ },
+ {
+  "name": "Le Crès",
+  "insee": "34090",
+  "cp": "34920",
+  "zoneIds": [
+   "-28815"
+  ]
+ },
+ {
+  "name": "Vendargues",
+  "insee": "34327",
+  "cp": "34740",
+  "zoneIds": [
+   "-28821"
+  ]
+ },
+ {
+  "name": "Saint-Aunès",
+  "insee": "34240",
+  "cp": "34130",
+  "zoneIds": [
+   "-28752"
+  ]
+ },
+ {
+  "name": "Mauguio",
+  "insee": "34154",
+  "cp": "34130",
+  "zoneIds": [
+   "-269999"
+  ]
+ },
+ {
+  "name": "Baillargues",
+  "insee": "34022",
+  "cp": "34670",
+  "zoneIds": [
+   "-28818"
+  ]
+ },
+ {
+  "name": "Castries",
+  "insee": "34058",
+  "cp": "34160",
+  "zoneIds": [
+   "-163843"
+  ]
+ },
+ {
+  "name": "Saint-Geniès-des-Mourgues",
+  "insee": "34256",
+  "cp": "34160",
+  "zoneIds": [
+   "-276551"
+  ]
+ },
+ {
+  "name": "Sussargues",
+  "insee": "34307",
+  "cp": "34160",
+  "zoneIds": [
+   "-276546"
+  ]
+ },
+ {
+  "name": "Beaulieu",
+  "insee": "34027",
+  "cp": "34160",
+  "zoneIds": [
+   "-163392"
+  ]
+ },
+ {
+  "name": "Restinclières",
+  "insee": "34227",
+  "cp": "34160",
+  "zoneIds": [
+   "-276547"
+  ]
+ },
+ {
+  "name": "Saint-Drézéry",
+  "insee": "34249",
+  "cp": "34160",
+  "zoneIds": [
+   "-276505"
+  ]
+ },
+ {
+  "name": "Saint-Jean-de-Cornies",
+  "insee": "34265",
+  "cp": "34160",
+  "zoneIds": [
+   "-276471"
+  ]
+ },
+ {
+  "name": "Montaud",
+  "insee": "34164",
+  "cp": "34160",
+  "zoneIds": [
+   "-276459"
+  ]
+ },
+ {
+  "name": "Entre-Vignes",
+  "insee": "34246",
+  "insees": [
+   "34246",
+   "34330"
+  ],
+  "cp": "34400",
+  "zoneIds": [
+   "-276548",
+   "-276553"
+  ]
+ }
+]

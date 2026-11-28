@@ -1,0 +1,38 @@
+{
+  "criteres": {
+    "prixMax": 370000,
+    "budgetCible": 330000,
+    "surfaceMin": 80,
+    "chambresMin": 3,
+    "terrainMin": 200,
+    "dpeAcceptes": ["A", "B", "C", "D"]
+  },
+
+  "motsExclus": [
+    "viager", "bouquet", "nue-propriété", "nue propriété",
+    "à construire", "a construire", "projet de construction", "contrat de construction",
+    "ccmi", "sur plan", "vefa", "terrain + maison", "terrain+maison", "maison + terrain",
+    "construction sur mesure", "projet personnalisable", "maison neuve", "construire votre maison",
+    "faire construire", "votre future maison", "maison à bâtir", "garantie de livraison", "pack terrain",
+    "mitoyenne des deux côtés", "mitoyenne des 2 côtés", "mitoyenne de chaque côté",
+    "mitoyenne sur deux côtés", "mitoyenne sur 2 côtés", "mitoyenne des deux cotés",
+    "doublement mitoyenne", "deux murs mitoyens", "2 murs mitoyens"
+  ],
+
+  "motsAVerifier": [
+    "maison de village", "maison de ville", "mitoyen", "rez-de-jardin", "en copropriété", "à rénover", "gros travaux"
+  ],
+
+  "alertes": {
+    "discordWebhook": "",
+    "mail": {
+      "actif": false,
+      "smtpHost": "smtp.gmail.com",
+      "smtpPort": 465,
+      "utilisateur": "",
+      "motDePasseApplication": "",
+      "destinataires": []
+    },
+    "alerterBaissesDePrix": true
+  }
+}

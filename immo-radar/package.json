@@ -1,0 +1,13 @@
+{
+  "name": "radar-immo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/run.js",
+    "silencieux": "node src/run.js --sans-alerte"
+  },
+  "dependencies": {
+    "nodemailer": "^6.9.16"
+  }
+}

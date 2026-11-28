@@ -1,0 +1,65 @@
+name: Radar Immo
+
+on:
+  schedule:
+    - cron: "17 5-21/2 * * *"   # toutes les 2 h de 6 h à 22 h (heure de Paris, à 1 h près)
+  workflow_dispatch:             # bouton « Run workflow » pour relancer à la main
+
+permissions:
+  contents: write   # enregistrer la mémoire du radar (data/etat.json)
+  pages: write      # publier le tableau de bord
+  id-token: write
+
+concurrency:
+  group: radar
+  cancel-in-progress: false
+
+jobs:
+  radar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: immo-radar
+    environment:
+      name: github-pages
+      url: ${{ steps.deploiement.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: immo-radar/package-lock.json
+
+      - run: npm ci
+
+      - name: Recherche des annonces
+        run: node src/run.js
+        env:
+          TZ: Europe/Paris
+          DISCORD_WEBHOOK: ${{ secrets.DISCORD_WEBHOOK }}
+          MAIL_UTILISATEUR: ${{ secrets.MAIL_UTILISATEUR }}
+          MAIL_MOT_DE_PASSE: ${{ secrets.MAIL_MOT_DE_PASSE }}
+          MAIL_DESTINATAIRES: ${{ secrets.MAIL_DESTINATAIRES }}
+          MAIL_SMTP_HOST: ${{ secrets.MAIL_SMTP_HOST }}
+          MAIL_SMTP_PORT: ${{ secrets.MAIL_SMTP_PORT }}
+
+      - name: Enregistrer la mémoire du radar
+        run: |
+          git config user.name "radar-immo"
+          git config user.email "radar-immo@users.noreply.github.com"
+          git add data/etat.json
+          git diff --cached --quiet || git commit -m "Passage du radar $(date '+%d/%m %H:%M')"
+          git push
+
+      - name: Préparer la page
+        run: mkdir -p ../site && cp tableau-de-bord.html ../site/index.html
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploiement
+        uses: actions/deploy-pages@v4
