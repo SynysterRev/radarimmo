@@ -32,6 +32,24 @@ Le radar tourne sur GitHub toutes les 2 h, de 6 h à 22 h, même PC éteint. Le 
 - ⚠️ N'installez pas en plus la tâche Windows : vous recevriez chaque alerte deux fois.
 - La page est publique, mais son adresse n'est indexée nulle part. Elle ne contient que des annonces déjà publiques.
 
+### Déclenchement fiable (cron-job.org)
+L'horloge de GitHub saute souvent des passages. Un service gratuit peut lancer le radar à heure fixe :
+
+1. **Jeton GitHub** : sur https://github.com/settings/personal-access-tokens/new, créez un jeton *fine-grained*.
+   - *Repository access* : **Only select repositories**, puis `radarimmo`.
+   - *Permissions* : **Actions : Read and write**, et rien d'autre.
+   - *Expiration* : 1 an. Copiez le jeton (`github_pat_…`).
+2. **cron-job.org** : créez un compte, puis *Create cronjob*.
+   - **URL** : `https://api.github.com/repos/SynysterRev/radarimmo/actions/workflows/radar.yml/dispatches`
+   - **Planification** : toutes les heures, de 6 h à 23 h, fuseau Europe/Paris.
+   - Onglet *Advanced* :
+     - méthode **POST** ;
+     - corps `{"ref":"main"}` ;
+     - en-têtes `Authorization: Bearer github_pat_…`, `Accept: application/vnd.github+json` et `X-GitHub-Api-Version: 2022-11-28`.
+   - Faites *Test run* : la réponse attendue est **204**, et un passage apparaît dans l'onglet *Actions*.
+
+Le jeton ne peut que lancer le radar, rien d'autre. Ne le mettez jamais dans les fichiers du dépôt.
+
 ## Activer les alertes
 Les secrets (webhook Discord, mot de passe mail) ne vont **jamais** dans `config.json`, qui est public sur GitHub.
 
