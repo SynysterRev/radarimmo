@@ -59,7 +59,13 @@ jobs:
           git config user.email "radar-immo@users.noreply.github.com"
           git add data/etat.json
           git diff --cached --quiet || git commit -m "Passage du radar $(date '+%d/%m %H:%M')"
-          git pull --rebase -q && git push
+          # Si un autre passage a enregistré entre-temps, la mémoire de ce passage (la plus récente) l'emporte.
+          for essai in 1 2 3; do
+            git pull --rebase -X theirs -q && git push && exit 0
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          exit 1
 
       - name: Préparer la page
         run: mkdir -p ../site && cp tableau-de-bord.html ../site/index.html
